@@ -11,22 +11,15 @@
  */
 class Solution {
 public:
-     int ans=-1;
-     int cnt=0;
-     void inorder(TreeNode* root,int k){
+     void inorder(TreeNode* root,vector<int>&temp){
         if(root==NULL)return;
-        inorder(root->left,k);
-        cnt++;
-        if(cnt==k){
-            ans=root->val;
-            return ;
-        }
-        if(cnt<k){
-            inorder(root->right,k);
-        }
+        inorder(root->left,temp);
+        temp.push_back(root->val);
+        inorder(root->right,temp);
      }
     int kthSmallest(TreeNode* root, int k) {
-       inorder(root,k);
-       return ans;
+        vector<int>temp;
+        inorder(root,temp);
+        return temp[k-1];
     }
 };
